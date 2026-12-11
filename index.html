@@ -443,21 +443,21 @@ SCENES[1].cases=[
  ok:{ja:"「すぐ行く。体位変換を続けて、急速遂娩の準備もしておいて」",en:"\"On my way. Keep repositioning her and get ready for an expedited delivery.\""},
  good:{ja:"620号室、31歳の初産婦です。心拍が70台まで低下する遷延一過性徐脈が3分以上続いています。基線140、細変動は減少しています。レベル5と判断します。体位変換をしています。至急来てください。",
   en:"Room 620, a 31-year-old first-time mother. A prolonged deceleration to 70 bpm has lasted over 3 minutes. Baseline is 140 bpm and variability is reduced. I assess Level 5. We are repositioning her. Please come immediately."}},
-{k:"tachy",base:175,ans:4,
- why:{ja:"基線175の頻脈に細変動の減少があり、中等度異常（レベル4）です。母体の発熱が背景にあります。",en:"A baseline of 175 (tachycardia) with reduced variability is moderately abnormal (Level 4). Maternal fever is the likely background."},
+{k:"tachy",base:175,ans:3,
+ why:{ja:"基線175の頻脈で細変動は減少していますが、一過性徐脈はないため軽度異常（レベル3）です。母体の発熱が背景にあり、CAMの可能性に注意が必要です。",en:"A baseline of 175 (tachycardia) with reduced variability but no decelerations is mildly abnormal (Level 3). The mother has a fever, so watch for chorioamnionitis."},
  line:{ja:"「622号室、胎児心拍が速く、お母さんが発熱しています」",en:"\"Room 622 — the baby's heart rate is fast and the mother has a fever.\""},
  chart:[ci("🛏","622号室","Room 622"),ci("👩","26歳・初産婦・40週","26 y/o, first birth, 40 weeks"),ci("🌡","体温 38.6℃・破水後18時間","Temp 38.6°C, 18 h since waters broke"),ci("📈","基線 175 bpm（頻脈）","Baseline 175 bpm (tachycardia)"),ci("〰","細変動 減少","Variability reduced"),ci("✅","一過性徐脈なし","No decelerations")],
  skip:["contr"],
  ok:{ja:"「すぐ行く。母体の体温と脈拍を測り直して、採血と抗菌薬の準備を」",en:"\"On my way. Recheck her temperature and pulse, draw labs and prepare antibiotics.\""},
- good:{ja:"622号室、26歳の初産婦、体温38.6度です。胎児頻脈で基線175、細変動が減少しています。一過性徐脈はありません。レベル4と判断します。至急診察と指示をお願いします。",
-  en:"Room 622, a 26-year-old first-time mother with a temperature of 38.6. Fetal tachycardia: baseline is 175 bpm with reduced variability. No decelerations. I assess Level 4. Please come now and give orders."}},
-{k:"sin",base:130,ans:5,
- why:{ja:"規則的な正弦波様（サイナソイダル）で細変動が消失しており、高度異常（レベル5）です。",en:"A regular wave-like (sinusoidal) pattern with absent variability is severely abnormal (Level 5)."},
+ good:{ja:"622号室、26歳の初産婦、体温38.6度です。胎児頻脈で基線175、細変動が減少しています。一過性徐脈はありません。レベル3と判断します。至急診察と指示をお願いします。",
+  en:"Room 622, a 26-year-old first-time mother with a temperature of 38.6. Fetal tachycardia: baseline is 175 bpm with reduced variability. No decelerations. I assess Level 3. Please come now and give orders."}},
+{k:"sin",base:130,ans:4,
+ why:{ja:"規則的な正弦波様（サイナソイダル）パターンで、一過性徐脈は伴っていないため中等度異常（レベル4）です。胎児貧血なども考えて、すぐに評価が必要です。",en:"A regular wave-like (sinusoidal) pattern without decelerations is moderately abnormal (Level 4). It needs prompt assessment, for example for fetal anemia."},
  line:{ja:"「625号室、波形がなめらかな波になっています」",en:"\"Room 625 — the trace is a smooth, regular wave.\""},
  chart:[ci("🛏","625号室","Room 625"),ci("👩","34歳・経産婦・36週","34 y/o, second birth, 36 weeks"),ci("👶","胎動が減ったと来院","Came in with less fetal movement"),ci("📈","基線 130 bpm","Baseline 130 bpm"),ci("〰","正弦波様・細変動なし","Sinusoidal wave, no variability"),ci("🫄","子宮収縮なし","No contractions")],
  ok:{ja:"「すぐ行く。帝王切開の可能性を考えて、手術室と新生児科に連絡を」",en:"\"On my way. Think about a cesarean: alert the OR and the neonatal team.\""},
- good:{ja:"625号室、34歳の経産婦、36週です。サイナソイダルパターンで細変動が消失しています。基線130、子宮収縮はなく、胎動が減少しています。レベル5と判断します。至急診察をお願いします。",
-  en:"Room 625, a 34-year-old woman at 36 weeks. A sinusoidal pattern with absent variability. Baseline is 130 bpm, no contractions, and fetal movement is reduced. I assess Level 5. Please come right away to examine her."}}
+ good:{ja:"625号室、34歳の経産婦、36週です。サイナソイダルパターンで細変動が消失しています。基線130、子宮収縮はなく、胎動が減少しています。レベル4と判断します。至急診察をお願いします。",
+  en:"Room 625, a 34-year-old woman at 36 weeks. A sinusoidal pattern with absent variability. Baseline is 130 bpm, no contractions, and fetal movement is reduced. I assess Level 4. Please come right away to examine her."}}
 ];
 S0.cases.push(
 {alert:{ja:"⚠ 産後30分・出血は少量だが続く（軽症）",en:"⚠ 30 min after birth · light ongoing bleeding (mild)"},
@@ -506,14 +506,14 @@ SCENES[1].cases.push(
  ok:{ja:"「了解、診に行く。母体の脈拍と区別できているか確認して、モニタリングを続けて」",en:"\"Got it, I'll come and see her. Make sure it isn't the mother's pulse, and keep monitoring.\""},
  good:{ja:"617号室、33歳の経産婦、41週です。胎児徐脈で、基線105、細変動は保たれています。一過性徐脈はなく、子宮収縮は不規則です。レベル3と判断します。診察と指示をお願いします。",
   en:"Room 617, a 33-year-old woman at 41 weeks. Bradycardia with a baseline of 105 bpm; variability is present, no decelerations, and contractions are irregular. I assess Level 3. Please come and give orders."}},
-{k:"tachyM",base:165,ans:3,
- why:{ja:"基線165の軽い頻脈ですが細変動は保たれ、徐脈もないため軽度異常（レベル3）です。母体は微熱で、CAMに注意が必要です。",en:"A mild tachycardia at 165 with preserved variability and no decelerations is mildly abnormal (Level 3). Mother has a low fever, so watch for chorioamnionitis."},
+{k:"tachyM",base:165,ans:2,
+ why:{ja:"基線165の頻脈ですが細変動は保たれ、一過性徐脈もないため亜正常（レベル2）です。ただし母体は微熱で破水後10時間のため、CAMの可能性に注意が必要です。",en:"A tachycardia of 165 with preserved variability and no decelerations is slightly unusual (Level 2). But the mother has a low fever 10 hours after her waters broke, so watch for chorioamnionitis."},
  line:{ja:"「619号室、微熱があり、胎児心拍が少し速いです」",en:"\"Room 619 — mild fever and the baby's heart rate is a little fast.\""},
  chart:[ci("🛏","619号室","Room 619"),ci("👩","28歳・初産婦・39週","28 y/o, first birth, 39 weeks"),ci("🌡","体温 37.9℃・破水後10時間","Temp 37.9°C, 10 h since waters broke"),ci("📈","基線 165 bpm","Baseline 165 bpm"),ci("〰","細変動 あり","Variability present"),ci("✅","一過性徐脈なし","No decelerations")],
  skip:["contr"],
  ok:{ja:"「了解、診に行く。母体の体温を定期的に測って、モニタリングを続けて」",en:"\"Got it, I'll come and see her. Check her temperature regularly and keep monitoring.\""},
- good:{ja:"619号室、28歳の初産婦、体温37.9度で破水後10時間です。胎児頻脈で、基線165、細変動は保たれています。一過性徐脈はありません。レベル3と判断します。診察と指示をお願いします。",
-  en:"Room 619, a 28-year-old first-time mother, temperature 37.9, 10 hours since her waters broke. Tachycardia with baseline 165 bpm; variability is present and no decelerations. I assess Level 3. Please come and give orders."}},
+ good:{ja:"619号室、28歳の初産婦、体温37.9度で破水後10時間です。胎児頻脈で、基線165、細変動は保たれています。一過性徐脈はありません。レベル2と判断しますが、CAMが心配なので診察と指示をお願いします。",
+  en:"Room 619, a 28-year-old first-time mother, temperature 37.9, 10 hours since her waters broke. Tachycardia with baseline 165 bpm; variability is present and no decelerations. I assess Level 2, but I am worried about chorioamnionitis. Please come and give orders."}},
 {k:"varS",base:150,ans:4,
  why:{ja:"変動一過性徐脈が反復し、細変動も減少しているため中等度異常（レベル4）です。",en:"Variable decelerations repeat and variability is reduced, so this is moderately abnormal (Level 4)."},
  line:{ja:"「621号室、心拍が落ちる回数が増えて、揺れも少ないです」",en:"\"Room 621 — more heart rate drops, and less wiggle in the trace.\""},
@@ -593,20 +593,20 @@ S0.cases.push(
 {alert:{ja:"🌙 午前3時・当直医は仮眠中・出血は正常範囲",en:"🌙 3 a.m. · on-call doctor asleep · bleeding within normal range"},
  line:{ja:"「627号室、産後の出血がちょっと気になって…」",en:"\"Room 627 — I'm a little unsure about her postpartum bleeding...\""},
  chart:[ci("🛏","627号室","Room 627"),ci("👩","29歳・経産婦","29 y/o, second birth"),ci("👶","経腟分娩・2時間前","Vaginal birth, 2 hours ago"),ci("🩸","出血量 150ml（正常範囲・減少傾向）","Blood loss 150 ml (normal, decreasing)"),ci("🫀","子宮は硬く収縮良好","Uterus firm and contracted"),ci("📉","血圧 118/72・脈拍 80（安定）","BP 118/72, pulse 80 (stable)")],
- night:{angry:{ja:"「はあ？ こんな真夜中に、そんな報告で起こすな！ 朝になってからでいいだろ！」",en:"\"What?! You woke me in the middle of the night for that? That can wait until morning!\""},
+ night:{coach:{ja:"「状態は安定しているね。この内容なら朝の回診で十分だよ。夜間は最初に『急ぎではありません』と緊急度を伝えてくれると判断しやすい。変化があればいつでも連絡して」",en:"\"She's stable, so this can wait for morning rounds. At night, tell me the urgency first, like 'this isn't urgent', so I can decide quickly. Call me any time if something changes.\""},
   soft:{ja:"「了解。安定してるなら朝の回診で診るよ。変化があったらまた連絡して」",en:"\"Okay. If she's stable, I'll see her on morning rounds. Call me again if anything changes.\""}},
- good:{ja:"夜分に申し訳ありません。627号室、29歳の経産婦、分娩後2時間です。出血は150mlで減少傾向、子宮は硬く収縮良好です。血圧118/72、脈拍80で安定しています。緊急ではないので、朝の回診で診察をお願いします。",
-  en:"Sorry to call at night. Room 627, a 29-year-old woman, 2 hours after delivery. Bleeding is 150 ml and decreasing, and the uterus is firm and contracted. BP is 118 over 72, pulse 80, stable. It is not urgent, so please examine her on morning rounds."}}
+ good:{ja:"627号室、29歳の経産婦、分娩後2時間です。出血は150mlで減少傾向、子宮は硬く収縮良好です。血圧118/72、脈拍80で安定しています。緊急ではないので、朝の回診で診察をお願いします。",
+  en:"Room 627, a 29-year-old woman, 2 hours after delivery. Bleeding is 150 ml and decreasing, and the uterus is firm and contracted. BP is 118 over 72, pulse 80, stable. It is not urgent, so please examine her on morning rounds."}}
 );
 SCENES[1].cases.push(
 {k:"norm",base:140,ans:1,lead:null,alert:{ja:"🌙 午前3時・当直医は仮眠中・CTGは正常",en:"🌙 3 a.m. · on-call doctor asleep · CTG is normal"},
  why:{ja:"基線140、細変動あり、一過性徐脈なしで正常（レベル1）です。夜間に急いで呼ぶ必要はありません。",en:"Baseline 140, variability present and no decelerations: normal (Level 1). There is no need to wake the doctor urgently."},
  line:{ja:"「628号室、念のためCTGを見てほしいです」",en:"\"Room 628 — I'd like you to look at the CTG, just in case.\""},
  chart:[ci("🛏","628号室","Room 628"),ci("👩","26歳・初産婦・妊娠38週","26 y/o, first birth, 38 weeks"),ci("📈","基線 140 bpm","Baseline 140 bpm"),ci("〰","細変動 あり（正常）","Variability present (normal)"),ci("✅","一過性徐脈なし","No decelerations"),ci("🫄","陣痛はまだ不規則","Contractions still irregular")],
- night:{angry:{ja:"「正常な波形で夜中に電話してくるな！ 朝になってからでいいだろ！」",en:"\"Don't call me at midnight over a normal trace! That can wait until morning!\""},
+ night:{coach:{ja:"「正常波形だね。この内容なら朝の回診で確認するよ。夜間は最初に『急ぎではありません』と緊急度を伝えてくれると判断しやすい。変化があればすぐ連絡して」",en:"\"That's a normal trace, so I'll check it on morning rounds. At night, tell me the urgency first, like 'this isn't urgent', so I can decide quickly. Call me right away if it changes.\""},
   soft:{ja:"「正常ならそのまま観察で。朝の回診で確認する。変化したら連絡して」",en:"\"If it's normal, just keep observing. I'll check on morning rounds. Call me if it changes.\""}},
- good:{ja:"夜分に申し訳ありません。628号室、26歳の初産婦です。基線140、細変動は保たれ、一過性徐脈はありません。子宮収縮は不規則です。レベル1と判断します。緊急ではないので、朝の回診で診察をお願いします。",
-  en:"Sorry to call at night. Room 628, a 26-year-old first-time mother. Baseline is 140 bpm, variability is present and there are no decelerations. Contractions are irregular. I assess Level 1. It is not urgent, so please examine her on morning rounds."}}
+ good:{ja:"628号室、26歳の初産婦です。基線140、細変動は保たれ、一過性徐脈はありません。子宮収縮は不規則です。レベル1と判断します。緊急ではないので、朝の回診で診察をお願いします。",
+  en:"Room 628, a 26-year-old first-time mother. Baseline is 140 bpm, variability is present and there are no decelerations. Contractions are irregular. I assess Level 1. It is not urgent, so please examine her on morning rounds."}}
 );
 /* Grade A (emergency) cesarean cases */
 SCENES[1].cases.push(
@@ -815,7 +815,8 @@ SCENES.push({
 });
 SCENES.forEach(s=>s.n=-1);
 const RAM={ja:"えーと、あの、昨日からずっと見ている方なんですけど、えーと、ご家族も付き添っていて、お子さんも元気で、それで、",en:"Um, so, uh, this is someone I have been watching since last night, and, you know, her family is with her and the baby is doing fine, and, um, "};
-const NIGHT_RX=/緊急ではな|急ぎではな|急ぎません|朝の回診|朝で|夜分|申し訳|お休み中|not urgent|isn'?t urgent|can wait|morning|sorry/i;
+/* night cases: did the caller say it is not urgent / can wait until morning? (judgment, not politeness) */
+const NIGHT_RX=/緊急ではな|急ぎではな|急ぎません|朝の回診|朝まで待|朝で(?:大丈夫|よい|いい|構)|not urgent|isn'?t urgent|can wait|until (?:the )?morning|morning rounds/i;
 
 function ctgSvg(k,base){
   let f="",tc="";const C=k==="sin"?[]:[50,130,210,290],by=10+(180-base)*1.143,A={late:1.1,var:4,early:3,prol:4,tachy:1,sin:0,lmild:4,norm:4,brady:3.5,tachyM:3,varS:1.2}[k];
@@ -1063,7 +1064,7 @@ function renderResult(){
   const said=sc.levels&&r.text.match(/(?:レベル|level)\s*([1-5])/i);
   if(ask)r.reply=L(ask.ask);
   else if(said&&+said[1]!==r.cur.ans)r.reply=t("lvMismatch",{a:said[1]});
-  else if(r.cur.night)r.reply=L(NIGHT_RX.test(r.text)?r.cur.night.soft:r.cur.night.angry);
+  else if(r.cur.night)r.reply=L(NIGHT_RX.test(r.text)?r.cur.night.soft:r.cur.night.coach);
   else r.reply=L(r.cur.ok||sc.ok);
   $("#resDoctor").textContent=r.reply;
   const lc=$("#resLevelCard");lc.hidden=!sc.levels;

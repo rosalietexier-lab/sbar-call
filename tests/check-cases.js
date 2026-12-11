@@ -53,7 +53,7 @@ function checkCases(html) {
         if (!c.why || !c.why.ja || !c.why.en) errors.push(id + ": missing level explanation");
       }
       if (c.ok && (!c.ok.ja || !c.ok.en)) errors.push(id + ": doctor reply missing a language");
-      if (c.night && !(c.night.angry && c.night.soft)) errors.push(id + ": night replies incomplete");
+      if (c.night && !(c.night.coach && c.night.soft)) errors.push(id + ": night replies incomplete");
       ["ja", "en"].forEach(L => {
         const g = c.good && c.good[L];
         if (!g) { errors.push(id + " [" + L + "]: no model report"); return; }
