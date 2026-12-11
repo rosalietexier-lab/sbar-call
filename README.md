@@ -78,7 +78,7 @@ Each scenario in `SCENES` has `elements` (SBAR items with a weight, `key` flag a
 - `skip` — element ids not required for this case (when the chart does not give that information)
 - `lead` — overrides the scenario's most important element; `null` turns off the order check (e.g. a normal trace)
 - `night` — replies for night calls that could wait until morning
-- CTG only: `k` (trace shape), `base` (baseline bpm), `ans` (level 1–5), `why`
+- CTG only: `k` (trace shape), `base` (baseline bpm), `low` (optional nadir bpm of a prolonged deceleration, default 74), `ans` (level 1–5), `why`
 
 ## How it was made
 
