@@ -228,7 +228,7 @@ ja:{
  errEmpty:"（報告なし）",
  ctgPick:"CTGを読んでレベルを選ぶ",ctgAria:"CTG波形：胎児心拍（上）と子宮収縮（下）",
  lvOk:"正解！",lvNg:"もう一度、波形を見てみましょう。",
- lvTip:"学習用に簡略化した5段階分類です。実際は施設の基準に従ってください。",
+ lvTip:"日本産婦人科医会「胎児心拍数陣痛図の判読と解釈・対応」（産婦人科診療ガイドライン産科編2023準拠）のレベル分類をもとにした学習用の問題です。実際は施設の基準に従ってください。",
  lvMismatch:"「レベル{a}？ 波形の所見と合わない気がする。根拠をもう一度確認して教えて」",lvTitle:"CTGレベル分類",lvYours:"あなたの判定：{a}",lvCorrect:"正解：{a}",lvNone:"レベルが未選択でした。",caseLbl:"症例 {n}/{m}"
 },
 en:{
@@ -270,7 +270,7 @@ en:{
  errEmpty:"(no report)",
  ctgPick:"Read the CTG and pick a level",ctgAria:"CTG trace: fetal heart rate (top) and contractions (bottom)",
  lvOk:"Correct!",lvNg:"Take another look at the trace.",
- lvTip:"A simplified 5-level scale for practice. In real care, follow your facility's criteria.",
+ lvTip:"Practice questions based on the 5-level FHR classification in the JAOG booklet on reading CTG (in line with the Japanese obstetric guideline 2023). In real care, follow your facility's criteria.",
  lvMismatch:"\"Level {a}? That doesn't fit the trace. Check it again and tell me your reasoning.\"",lvTitle:"CTG level",lvYours:"Your level: {a}",lvCorrect:"Answer: {a}",lvNone:"No level was selected.",caseLbl:"CASE {n}/{m}"
 }};
 
@@ -329,7 +329,7 @@ const SCENES=[{
  alert:{ja:"⚠ 分娩進行中・胎児心拍に変化",en:"⚠ In labor · fetal heart rate changing"},
  line:{ja:"「612号室、CTGの波形が気になります」",en:"\"Room 612 — I'm worried about the CTG trace.\""},
  greet:{ja:"「はい、産科当直。波形はどう？ 手短に」",en:"\"OB on call. How does the trace look? Be quick.\""},
- ok:{ja:"「了解、すぐ行く。体位変換して、モニタリングは続けて」",en:"\"Got it, I'm coming. Reposition her and keep monitoring.\""},
+ ok:{ja:"「了解、すぐ行く。体位変換して酸素投与、モニタリングは続けて」",en:"\"Got it, I'm coming. Reposition her, give oxygen, and keep monitoring.\""},
  chart:[
   {i:"🛏",ja:"612号室",en:"Room 612"},
   {i:"👩",ja:"32歳・経産婦・妊娠39週",en:"32 y/o, second birth, 39 weeks"},
@@ -423,9 +423,9 @@ SCENES[1].cases=[
  good:{ja:"612号室、32歳の経産婦です。子宮収縮のたびに遅発一過性徐脈が反復しています。基線150、細変動が減少しています。レベル4と判断します。オキシトシンを止めて、至急診察をお願いします。",
   en:"Room 612, a 32-year-old woman. Late decelerations repeat with every contraction. Baseline is 150 bpm with reduced variability. I assess Level 4. Please stop the oxytocin and come now to examine her."}},
 {k:"var",base:140,ans:3,
- why:{ja:"基線と細変動は保たれていますが、高度変動一過性徐脈（最下点70未満が30秒以上）が反復しているため軽度異常（レベル3）です。",en:"Baseline and variability are preserved, but severe variable decelerations (below 70 bpm for 30 s or more) repeat, so this is mildly abnormal (Level 3)."},
+ why:{ja:"基線と細変動は保たれていますが、高度変動一過性徐脈（最下点70未満で持続が30秒を超える）が反復しているため軽度異常（レベル3）です。",en:"Baseline and variability are preserved, but severe variable decelerations (nadir below 70 bpm, lasting over 30 s) repeat, so this is mildly abnormal (Level 3)."},
  line:{ja:"「615号室、急に心拍が落ちる波形が出ています」",en:"\"Room 615 — the heart rate keeps dropping sharply.\""},
- chart:[ci("🛏","615号室","Room 615"),ci("👩","27歳・初産婦・38週","27 y/o, first birth, 38 weeks"),ci("📈","基線 140 bpm","Baseline 140 bpm"),ci("〰","細変動 あり（正常）","Variability present (normal)"),ci("⬇","収縮のたびに急なV字の変動一過性徐脈（最下点60台・70未満が30秒以上）","Sharp V-shaped variable decelerations with contractions (nadir in the 60s, below 70 for 30 s or more)"),ci("🫄","約3分ごとの子宮収縮","Contractions about every 3 min")],
+ chart:[ci("🛏","615号室","Room 615"),ci("👩","27歳・初産婦・38週","27 y/o, first birth, 38 weeks"),ci("📈","基線 140 bpm","Baseline 140 bpm"),ci("〰","細変動 あり（正常）","Variability present (normal)"),ci("⬇","収縮のたびに急なV字の変動一過性徐脈（最下点60台・持続約1分）","Sharp V-shaped variable decelerations with contractions (nadir in the 60s, lasting about 1 min)"),ci("🫄","約3分ごとの子宮収縮","Contractions about every 3 min")],
  ok:{ja:"「了解、診に行く。体位変換して、モニタリングを続けて」",en:"\"Got it, I'll come and see her. Reposition her and keep monitoring.\""},
  good:{ja:"615号室、27歳の初産婦です。子宮収縮のたびに変動一過性徐脈が出ています。基線140、細変動は保たれています。レベル3と判断します。体位変換をしています。診察をお願いします。",
   en:"Room 615, a 27-year-old first-time mother. Variable decelerations appear with contractions. Baseline is 140 bpm and variability is present. I assess Level 3. We are repositioning her. Please come now to examine her."}},
@@ -442,8 +442,8 @@ SCENES[1].cases=[
  chart:[ci("🛏","620号室","Room 620"),ci("👩","31歳・初産婦・39週","31 y/o, first birth, 39 weeks"),ci("🩺","内診の直後","Right after a vaginal exam"),ci("📈","基線 140 bpm","Baseline 140 bpm"),ci("⬇","70台まで低下・3分以上持続","Dropped to the 70s, over 3 min"),ci("〰","細変動 減少","Variability reduced")],
  skip:["contr"],
  ok:{ja:"「すぐ行く。体位変換を続けて、急速遂娩の準備もしておいて」",en:"\"On my way. Keep repositioning her and get ready for an expedited delivery.\""},
- good:{ja:"620号室、31歳の初産婦です。心拍が70台まで低下する遷延一過性徐脈が3分以上続いています。基線140、細変動は減少しています。レベル5と判断します。体位変換をしています。至急来てください。",
-  en:"Room 620, a 31-year-old first-time mother. A prolonged deceleration to 70 bpm has lasted over 3 minutes. Baseline is 140 bpm and variability is reduced. I assess Level 5. We are repositioning her. Please come immediately."}},
+ good:{ja:"620号室、31歳の初産婦です。心拍が70台まで低下する遷延一過性徐脈が3分以上続いています。基線140、細変動は減少しています。レベル5と判断します。体位変換と酸素投与をしています。至急来てください。",
+  en:"Room 620, a 31-year-old first-time mother. A prolonged deceleration to 70 bpm has lasted over 3 minutes. Baseline is 140 bpm and variability is reduced. I assess Level 5. We are repositioning her and giving oxygen. Please come immediately."}},
 {k:"tachy",base:175,ans:3,
  why:{ja:"基線175の頻脈で細変動は減少していますが、一過性徐脈はないため軽度異常（レベル3）です。母体の発熱が背景にあり、CAMの可能性に注意が必要です。",en:"A baseline of 175 (tachycardia) with reduced variability but no decelerations is mildly abnormal (Level 3). The mother has a fever, so watch for chorioamnionitis."},
  line:{ja:"「622号室、胎児心拍が速く、お母さんが発熱しています」",en:"\"Room 622 — the baby's heart rate is fast and the mother has a fever.\""},
@@ -516,9 +516,9 @@ SCENES[1].cases.push(
  good:{ja:"619号室、28歳の初産婦、体温37.9度で破水後10時間です。胎児頻脈で、基線165、細変動は保たれています。一過性徐脈はありません。レベル2と判断しますが、CAMが心配なので診察と指示をお願いします。",
   en:"Room 619, a 28-year-old first-time mother, temperature 37.9, 10 hours since her waters broke. Tachycardia with baseline 165 bpm; variability is present and no decelerations. I assess Level 2, but I am worried about chorioamnionitis. Please come and give orders."}},
 {k:"varS",base:150,ans:4,
- why:{ja:"高度変動一過性徐脈（最下点70未満が30秒以上）が反復し、細変動も減少しているため中等度異常（レベル4）です。",en:"Severe variable decelerations (below 70 bpm for 30 s or more) repeat and variability is reduced, so this is moderately abnormal (Level 4)."},
+ why:{ja:"高度変動一過性徐脈（最下点70未満で持続が30秒を超える）が反復し、細変動も減少しているため中等度異常（レベル4）です。",en:"Severe variable decelerations (nadir below 70 bpm, lasting over 30 s) repeat and variability is reduced, so this is moderately abnormal (Level 4)."},
  line:{ja:"「621号室、心拍が落ちる回数が増えて、揺れも少ないです」",en:"\"Room 621 — more heart rate drops, and less wiggle in the trace.\""},
- chart:[ci("🛏","621号室","Room 621"),ci("👩","35歳・初産婦・40週","35 y/o, first birth, 40 weeks"),ci("📈","基線 150 bpm","Baseline 150 bpm"),ci("〰","細変動 減少","Variability reduced"),ci("⬇","収縮のたびに変動一過性徐脈（最下点60台・70未満が30秒以上）","Variable decelerations with every contraction (nadir in the 60s, below 70 for 30 s or more)"),ci("🚪","子宮口 9cm","Cervix 9 cm")],
+ chart:[ci("🛏","621号室","Room 621"),ci("👩","35歳・初産婦・40週","35 y/o, first birth, 40 weeks"),ci("📈","基線 150 bpm","Baseline 150 bpm"),ci("〰","細変動 減少","Variability reduced"),ci("⬇","収縮のたびに変動一過性徐脈（最下点60台・持続約1分）","Variable decelerations with every contraction (nadir in the 60s, lasting about 1 min)"),ci("🚪","子宮口 9cm","Cervix 9 cm")],
  ok:{ja:"「すぐ行く。体位変換して、急速遂娩も考えて準備を」",en:"\"On my way. Reposition her and get ready in case we need an expedited delivery.\""},
  good:{ja:"621号室、35歳の初産婦です。収縮のたびに変動一過性徐脈が出ています。基線150、細変動が減少しています。レベル4と判断します。至急診察をお願いします。",
   en:"Room 621, a 35-year-old first-time mother. Variable decelerations with every contraction. Baseline is 150 bpm with reduced variability. I assess Level 4. Please come now to examine her."}}
@@ -551,9 +551,9 @@ S0.cases.push(
 );
 SCENES[1].cases.push(
 {k:"var",base:140,ans:3,
- why:{ja:"前期破水で高度変動一過性徐脈（最下点70未満が30秒以上）が出ていますが、基線と細変動は保たれており軽度異常（レベル3）です。",en:"Severe variable decelerations (below 70 bpm for 30 s or more) after ruptured membranes, but baseline and variability are preserved: mildly abnormal (Level 3)."},
+ why:{ja:"前期破水で高度変動一過性徐脈（最下点70未満で持続が30秒を超える）が出ていますが、基線と細変動は保たれており軽度異常（レベル3）です。",en:"Severe variable decelerations (nadir below 70 bpm, lasting over 30 s) after ruptured membranes, but baseline and variability are preserved: mildly abnormal (Level 3)."},
  line:{ja:"「608号室、前期破水で、心拍が急に落ちます」",en:"\"Room 608 — her waters broke early, and the heart rate drops suddenly.\""},
- chart:[ci("🛏","608号室","Room 608"),ci("👩","29歳・初産婦・妊娠36週","29 y/o, first birth, 36 weeks"),ci("💧","前期破水・3時間前","Waters broke before labor, 3 hours ago"),ci("📈","基線 140 bpm","Baseline 140 bpm"),ci("〰","細変動 あり","Variability present"),ci("⬇","変動一過性徐脈が反復（最下点60台・70未満が30秒以上）","Repeated variable decelerations (nadir in the 60s, below 70 for 30 s or more)")],
+ chart:[ci("🛏","608号室","Room 608"),ci("👩","29歳・初産婦・妊娠36週","29 y/o, first birth, 36 weeks"),ci("💧","前期破水・3時間前","Waters broke before labor, 3 hours ago"),ci("📈","基線 140 bpm","Baseline 140 bpm"),ci("〰","細変動 あり","Variability present"),ci("⬇","変動一過性徐脈が反復（最下点60台・持続約1分）","Repeated variable decelerations (nadir in the 60s, lasting about 1 min)")],
  skip:["contr"],
  ok:{ja:"「了解、診に行く。体位変換して、モニタリングを続けて」",en:"\"Got it, I'll come and see her. Reposition her and keep monitoring.\""},
  good:{ja:"608号室、29歳の初産婦、妊娠36週で前期破水です。変動一過性徐脈が反復しています。基線140、細変動は保たれています。レベル3と判断します。体位変換をしています。診察をお願いします。",
@@ -582,9 +582,9 @@ SCENES[1].cases.push(
  good:{ja:"602号室、36歳の経産婦、妊娠34週で前置胎盤です。出血が150mlあります。基線145、細変動は保たれ、一過性徐脈はありません。レベル1と判断します。診察をお願いします。",
   en:"Room 602, a 36-year-old woman at 34 weeks with placenta previa and 150 ml of bleeding. Baseline is 145 bpm, variability is present and there are no decelerations. I assess Level 1. Please come to examine her."}},
 {k:"varS",base:150,ans:4,
- why:{ja:"前期破水後で羊水が少なく、高度変動一過性徐脈（最下点70未満が30秒以上）が反復し細変動も減少しているため中等度異常（レベル4）です。",en:"After ruptured membranes with low fluid, repeated severe variable decelerations (below 70 bpm for 30 s or more) and reduced variability are moderately abnormal (Level 4)."},
+ why:{ja:"前期破水後で羊水が少なく、高度変動一過性徐脈（最下点70未満で持続が30秒を超える）が反復し細変動も減少しているため中等度異常（レベル4）です。",en:"After ruptured membranes with low fluid, repeated severe variable decelerations (nadir below 70 bpm, lasting over 30 s) and reduced variability are moderately abnormal (Level 4)."},
  line:{ja:"「624号室、破水後で、心拍が何度も落ちて揺れも少ないです」",en:"\"Room 624 — since her waters broke, the heart rate keeps dropping and shows less wiggle.\""},
- chart:[ci("🛏","624号室","Room 624"),ci("👩","32歳・初産婦・妊娠38週","32 y/o, first birth, 38 weeks"),ci("💧","破水後12時間・羊水少なめ","12 h since waters broke, low fluid"),ci("📈","基線 150 bpm","Baseline 150 bpm"),ci("〰","細変動 減少","Variability reduced"),ci("⬇","収縮のたびに変動一過性徐脈（最下点60台・70未満が30秒以上）","Variable decelerations with every contraction (nadir in the 60s, below 70 for 30 s or more)")],
+ chart:[ci("🛏","624号室","Room 624"),ci("👩","32歳・初産婦・妊娠38週","32 y/o, first birth, 38 weeks"),ci("💧","破水後12時間・羊水少なめ","12 h since waters broke, low fluid"),ci("📈","基線 150 bpm","Baseline 150 bpm"),ci("〰","細変動 減少","Variability reduced"),ci("⬇","収縮のたびに変動一過性徐脈（最下点60台・持続約1分）","Variable decelerations with every contraction (nadir in the 60s, lasting about 1 min)")],
  ok:{ja:"「すぐ行く。体位変換して、急速遂娩の準備もしておいて」",en:"\"On my way. Reposition her and get ready for an expedited delivery.\""},
  good:{ja:"624号室、32歳の初産婦、破水後12時間で羊水が少ないです。収縮のたびに変動一過性徐脈が出ています。基線150、細変動が減少しています。レベル4と判断します。至急診察をお願いします。",
   en:"Room 624, a 32-year-old first-time mother, 12 hours since her waters broke, low fluid. Variable decelerations with every contraction. Baseline is 150 bpm with reduced variability. I assess Level 4. Please come now to examine her."}}
