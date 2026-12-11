@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" translate="no" class="notranslate">
+<html lang="ja" translate="no" class="notranslate">
 <head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -876,7 +876,7 @@ function ctgSvg(k,base,low,ci){
 /* ---------- state & helpers ---------- */
 const $=s=>document.querySelector(s);
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let lang="en",screen="home",sc=SCENES[0],call="idle",listening=false,micSec=null,t0=0,tick=null,rec=null,chartHidden=false,result=null,ringTO=null,pick=null,cur=SCENES[0].cases[0];
+let lang="ja",screen="home",sc=SCENES[0],call="idle",listening=false,micSec=null,t0=0,tick=null,rec=null,chartHidden=false,result=null,ringTO=null,pick=null,cur=SCENES[0].cases[0];
 function nextCase(){
   if(!sc.bag||!sc.bag.length){
     const a=sc.cases.map((_,i)=>i);
@@ -895,7 +895,7 @@ function initLang(){
   if(window.APP_LANG==="ja"||window.APP_LANG==="en")return window.APP_LANG;
   try{const q=new URLSearchParams(location.search).get("lang");if(q==="ja"||q==="en")return q}catch(e){}
   const s=store("lang");if(s==="ja"||s==="en")return s;
-  return "en";
+  return "ja";
 }
 function msg(text){const m=$("#msg");if(!text){m.hidden=true;return}m.textContent=text;m.hidden=false}
 
