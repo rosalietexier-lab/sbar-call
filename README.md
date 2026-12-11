@@ -23,12 +23,12 @@ In an obstetric emergency, new staff must report fast and clearly. It is hard to
 
 ### What is in the app now
 
-Four scenario groups, 52 fictional cases in total, shown in random order (no repeats until every case in the group has been shown):
+Four scenario groups, 55 fictional cases in total, shown in random order (no repeats until every case in the group has been shown):
 
 | Scenario | Cases | Examples |
 |---|---|---|
 | Postpartum hemorrhage | 16 | atony, laceration, retained placenta, previa, abruption, transfer, uterine rupture (Grade A) |
-| Reading and reporting CTG | 19 | normal to Level 5 traces, cord prolapse, abruption; pick a level first, then report |
+| Reading and reporting CTG | 22 | normal to Level 5 traces, cord prolapse, abruption; pick a level first, then report |
 | Maternal deterioration | 9 | eclampsia, PE, peripartum cardiomyopathy, DVT, amniotic fluid embolism, sepsis, HELLP, Mg toxicity |
 | Labor emergencies | 8 | shoulder dystocia, inversion, breech, arrest, transverse lie, epidural hypotension, meconium |
 
@@ -78,7 +78,7 @@ Each scenario in `SCENES` has `elements` (SBAR items with a weight, `key` flag a
 - `skip` — element ids not required for this case (when the chart does not give that information)
 - `lead` — overrides the scenario's most important element; `null` turns off the order check (e.g. a normal trace)
 - `night` — replies for night calls that could wait until morning
-- CTG only: `k` (trace shape), `base` (baseline bpm), `low` (optional nadir bpm of a prolonged deceleration, default 74), `ans` (level 1–5), `why`
+- CTG only: `k` (trace shape), `base` (baseline bpm), `low` (optional nadir bpm of a prolonged deceleration, default 74), `ci` (minutes between contractions, default 3; 0 = none, "irr" = irregular), `ans` (level 1–5), `why`
 
 ## How it was made
 

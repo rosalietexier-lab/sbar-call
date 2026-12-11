@@ -486,7 +486,7 @@ S0.cases.push(
   en:"Room 609, a 31-year-old woman, 3 hours after delivery. She suddenly passed clots and blood loss is now 900 ml. The uterus is soft and enlarging. BP is 92 over 54, pulse 116. Please come right away to examine her."}}
 );
 SCENES[1].cases.push(
-{k:"norm",base:140,ans:1,lead:null,
+{k:"norm",base:140,ci:5,ans:1,lead:null,
  why:{ja:"基線140、細変動あり、一過性徐脈なしで正常（レベル1）です。",en:"Baseline 140, variability present and no decelerations: normal (Level 1)."},
  line:{ja:"「614号室、念のためCTGの確認をお願いします」",en:"\"Room 614 — please check the CTG, just to be sure.\""},
  chart:[ci("🛏","614号室","Room 614"),ci("👩","25歳・初産婦・39週","25 y/o, first birth, 39 weeks"),ci("📈","基線 140 bpm","Baseline 140 bpm"),ci("〰","細変動 あり（正常）","Variability present (normal)"),ci("✅","一過性徐脈なし","No decelerations"),ci("🫄","約5分ごとの子宮収縮","Contractions about every 5 min")],
@@ -500,7 +500,7 @@ SCENES[1].cases.push(
  ok:{ja:"「了解、診に行く。体位変換して、モニタリングを続けて」",en:"\"Got it, I'll come and see her. Reposition her and keep monitoring.\""},
  good:{ja:"616号室、30歳の初産婦です。浅い遅発一過性徐脈が時々出ています。基線145、細変動は保たれ、収縮は約3分ごとです。レベル3と判断します。体位変換をしています。診察をお願いします。",
   en:"Room 616, a 30-year-old first-time mother. Occasional shallow late decelerations. Baseline is 145 bpm, variability is present, contractions every 3 minutes. I assess Level 3. We are repositioning her. Please come to examine her."}},
-{k:"brady",base:105,ans:3,
+{k:"brady",base:105,ci:"irr",ans:3,
  why:{ja:"基線105の徐脈ですが細変動は保たれ、一過性徐脈もないため軽度異常（レベル3）です。",en:"Baseline 105 is bradycardia, but variability is preserved and there are no decelerations: mildly abnormal (Level 3)."},
  line:{ja:"「617号室、基線が100台前半で低いです」",en:"\"Room 617 — the baseline is low, around 100.\""},
  chart:[ci("🛏","617号室","Room 617"),ci("👩","33歳・経産婦・41週","33 y/o, second birth, 41 weeks"),ci("📈","基線 105 bpm（徐脈）","Baseline 105 bpm (bradycardia)"),ci("〰","細変動 あり","Variability present"),ci("✅","一過性徐脈なし","No decelerations"),ci("🫄","子宮収縮は不規則","Irregular contractions")],
@@ -521,7 +521,28 @@ SCENES[1].cases.push(
  chart:[ci("🛏","621号室","Room 621"),ci("👩","35歳・初産婦・40週","35 y/o, first birth, 40 weeks"),ci("📈","基線 150 bpm","Baseline 150 bpm"),ci("〰","細変動 減少","Variability reduced"),ci("⬇","収縮のたびに変動一過性徐脈（最下点60台・持続約1分）","Variable decelerations with every contraction (nadir in the 60s, lasting about 1 min)"),ci("🚪","子宮口 9cm","Cervix 9 cm")],
  ok:{ja:"「すぐ行く。体位変換して、急速遂娩も考えて準備を」",en:"\"On my way. Reposition her and get ready in case we need an expedited delivery.\""},
  good:{ja:"621号室、35歳の初産婦です。収縮のたびに変動一過性徐脈が出ています。基線150、細変動が減少しています。レベル4と判断します。至急診察をお願いします。",
-  en:"Room 621, a 35-year-old first-time mother. Variable decelerations with every contraction. Baseline is 150 bpm with reduced variability. I assess Level 4. Please come now to examine her."}}
+  en:"Room 621, a 35-year-old first-time mother. Variable decelerations with every contraction. Baseline is 150 bpm with reduced variability. I assess Level 4. Please come now to examine her."}},
+{k:"marked",base:140,ans:3,
+ why:{ja:"細変動が増加（26bpm以上）しており、軽度の変動一過性徐脈を伴うため軽度異常（レベル3）です。細変動の増加は、胎児の低酸素血症の初期にみられることがあります。",en:"Variability is increased (26 bpm or more) with mild variable decelerations, so this is mildly abnormal (Level 3). Increased variability can appear early in fetal hypoxemia."},
+ line:{ja:"「609号室、心拍の揺れがとても大きくなっています」",en:"\"Room 609 — the heart rate is swinging much more than before.\""},
+ chart:[ci("🛏","609号室","Room 609"),ci("👩","30歳・初産婦・39週","30 y/o, first birth, 39 weeks"),ci("🚪","子宮口 7cm","Cervix 7 cm"),ci("📈","基線 140 bpm","Baseline 140 bpm"),ci("〰","細変動 増加（26bpm以上）","Variability increased (26 bpm or more)"),ci("⬇","収縮のたびに軽度の変動一過性徐脈（最下点90前後・持続約30秒）","Mild variable decelerations with contractions (nadir around 90, lasting about 30 s)"),ci("🫄","約3分ごとの子宮収縮","Contractions about every 3 min")],
+ ok:{ja:"「了解、診に行く。体位変換して、モニタリングを続けて」",en:"\"Got it, I'll come and see her. Reposition her and keep monitoring.\""},
+ good:{ja:"609号室、30歳の初産婦です。収縮のたびに軽度の変動一過性徐脈が出ています。基線140、細変動が増加しています。子宮収縮は3分ごとです。レベル3と判断します。体位変換をしています。診察をお願いします。",
+  en:"Room 609, a 30-year-old first-time mother. Mild variable decelerations appear with contractions. Baseline is 140 bpm with increased variability. Contractions every 3 minutes. I assess Level 3. We are repositioning her. Please come to examine her."}},
+{k:"lateT",base:180,ans:4,
+ why:{ja:"基線180の頻脈で、高度遅発一過性徐脈（15bpm以上の低下）が反復しているため、細変動が保たれていても中等度異常（レベル4）です。頻脈では一過性徐脈の重症度を過小評価しやすい点にも注意します。",en:"Tachycardia at 180 bpm with repeated severe late decelerations (a drop of 15 bpm or more) is moderately abnormal (Level 4) even with normal variability. With tachycardia, the severity of decelerations is easy to underestimate."},
+ line:{ja:"「611号室、頻脈で、収縮のあとに心拍が下がります」",en:"\"Room 611 — she has fetal tachycardia, and the heart rate drops after contractions.\""},
+ chart:[ci("🛏","611号室","Room 611"),ci("👩","28歳・初産婦・40週","28 y/o, first birth, 40 weeks"),ci("🌡","母体体温 38.2℃","Maternal temp 38.2°C"),ci("📈","基線 180 bpm","Baseline 180 bpm"),ci("〰","細変動 あり（正常）","Variability present (normal)"),ci("⬇","収縮のたびに遅発一過性徐脈（約25bpm低下）","Late decelerations with every contraction (drop of about 25 bpm)"),ci("🫄","約3分ごとの子宮収縮","Contractions about every 3 min")],
+ ok:{ja:"「すぐ行く。体位変換と酸素投与をして、急速遂娩の準備もしておいて」",en:"\"On my way. Reposition her, give oxygen, and get ready for an expedited delivery.\""},
+ good:{ja:"611号室、28歳の初産婦です。収縮のたびに遅発一過性徐脈が反復しています。基線180の頻脈で、細変動は保たれています。子宮収縮は3分ごと、母体の体温は38.2度です。レベル4と判断します。至急診察をお願いします。",
+  en:"Room 611, a 28-year-old first-time mother. Late decelerations repeat with every contraction. Baseline is 180 bpm, tachycardic, and variability is present. Contractions every 3 minutes, and her temperature is 38.2. I assess Level 4. Please come now to examine her."}},
+{k:"absent",base:90,ans:5,alert:{ja:"🚨 徐脈・細変動消失・遅発一過性徐脈",en:"🚨 Bradycardia · absent variability · late decelerations"},
+ why:{ja:"細変動が消失し、遅発一過性徐脈を伴っているため高度異常（レベル5）です。基線も90の徐脈で、胎児の酸血症が疑われます。急速遂娩が必要です。",en:"Absent variability with late decelerations is severely abnormal (Level 5). The baseline is also bradycardic at 90 bpm, which suggests fetal acidemia. Expedited delivery is needed."},
+ line:{ja:"「623号室、心拍が90で、揺れがまったくありません」",en:"\"Room 623 — the heart rate is 90 and completely flat.\""},
+ chart:[ci("🛏","623号室","Room 623"),ci("👩","35歳・経産婦・41週","35 y/o, second birth, 41 weeks"),ci("📈","基線 90 bpm","Baseline 90 bpm"),ci("〰","細変動 消失","Variability absent"),ci("⬇","収縮のたびに遅発一過性徐脈（約20bpm低下）","Late decelerations with every contraction (drop of about 20 bpm)"),ci("🫄","約3分ごとの子宮収縮","Contractions about every 3 min")],
+ ok:{ja:"「すぐ行く。体位変換と酸素投与をして。急速遂娩にするから、手術室・麻酔科・新生児科に連絡を」",en:"\"On my way. Reposition her and give oxygen. We'll deliver now: alert the OR, anesthesia and the neonatal team.\""},
+ good:{ja:"623号室、35歳の経産婦、41週です。収縮のたびに遅発一過性徐脈が反復しています。基線90の徐脈で、細変動が消失しています。子宮収縮は3分ごとです。レベル5と判断します。至急来てください。",
+  en:"Room 623, a 35-year-old woman at 41 weeks. Late decelerations repeat with every contraction. Baseline is 90 bpm, bradycardic, and variability is absent. Contractions every 3 minutes. I assess Level 5. Please come immediately."}}
 );
 S0.cases.push(
 {alert:{ja:"⚠ 妊娠34週・前置胎盤・痛みのない出血",en:"⚠ 34 weeks · placenta previa · painless bleeding"},
@@ -558,7 +579,7 @@ SCENES[1].cases.push(
  ok:{ja:"「了解、診に行く。体位変換して、モニタリングを続けて」",en:"\"Got it, I'll come and see her. Reposition her and keep monitoring.\""},
  good:{ja:"608号室、29歳の初産婦、妊娠36週で前期破水です。変動一過性徐脈が反復しています。基線140、細変動は保たれています。レベル3と判断します。体位変換をしています。診察をお願いします。",
   en:"Room 608, a 29-year-old first-time mother at 36 weeks with ruptured membranes. Variable decelerations repeat. Baseline is 140 bpm and variability is present. I assess Level 3. We are repositioning her. Please come to examine her."}},
-{k:"lmild",base:150,ans:3,alert:{ja:"⚠ 母体搬送で到着・妊娠32週の切迫早産",en:"⚠ Maternal transport arrived · threatened preterm labor, 32 weeks"},
+{k:"lmild",base:150,ci:4,ans:3,alert:{ja:"⚠ 母体搬送で到着・妊娠32週の切迫早産",en:"⚠ Maternal transport arrived · threatened preterm labor, 32 weeks"},
  why:{ja:"細変動は保たれていますが、浅い遅発一過性徐脈があるため軽度異常（レベル3）です。",en:"Variability is preserved, but shallow late decelerations appear, so this is mildly abnormal (Level 3)."},
  line:{ja:"「母体搬送の方が着きました。CTGを確認してください」",en:"\"A maternal transfer just arrived. Please check the CTG.\""},
  chart:[ci("🛏","分娩室1・搬送","Delivery room 1, transfer"),ci("👩","31歳・初産婦・妊娠32週","31 y/o, first birth, 32 weeks"),ci("🏥","切迫早産で搬送・30分前に到着","Transferred for preterm labor, arrived 30 min ago"),ci("📈","基線 150 bpm","Baseline 150 bpm"),ci("〰","細変動 あり（正常）","Variability present (normal)"),ci("⬇","浅い遅発一過性徐脈が時々（15bpm未満）","Occasional shallow late decelerations (under 15 bpm)"),ci("🫄","約4分ごとの子宮収縮","Contractions about every 4 min")],
@@ -573,7 +594,7 @@ SCENES[1].cases.push(
  ok:{ja:"「すぐ行く。グレードAも考えて手術室・麻酔科・新生児科に連絡を。ルート確保と採血も」",en:"\"On my way. Think Grade A: alert the OR, anesthesia and the neonatal team. Secure IV access and draw labs.\""},
  good:{ja:"613号室、33歳の初産婦、妊娠37週です。腹痛と暗赤色の出血があり、子宮が板のように硬く、胎盤早期剥離を疑います。心拍が70台まで低下する遷延一過性徐脈が続いています。基線150、細変動は減少しています。レベル5と判断します。至急来てください。",
   en:"Room 613, a 33-year-old first-time mother at 37 weeks. Pain and dark red bleeding, board-hard uterus, and I suspect placental abruption. A prolonged deceleration to 70 bpm continues. Baseline is 150 bpm and variability is reduced. I assess Level 5. Please come immediately."}},
-{k:"norm",base:145,ans:1,lead:null,alert:{ja:"⚠ 前置胎盤・少量出血・胎児心拍の確認",en:"⚠ Placenta previa · light bleeding · checking the fetal heart rate"},
+{k:"norm",base:145,ci:0,ans:1,lead:null,alert:{ja:"⚠ 前置胎盤・少量出血・胎児心拍の確認",en:"⚠ Placenta previa · light bleeding · checking the fetal heart rate"},
  why:{ja:"出血はありますが、基線145、細変動あり、一過性徐脈なしで胎児心拍は正常（レベル1）です。※レベル分類は本来、分娩中の判読に使います。陣痛のないこの症例はNSTとして評価するのが原則で、ここでは所見を読む練習として当てはめています。",en:"There is bleeding, but baseline 145, variability present and no decelerations mean a normal trace (Level 1). Note: the level classification is meant for labor. Without contractions this trace should properly be assessed as an NST; here it is used as practice in reading the findings."},
  line:{ja:"「602号室、前置胎盤で出血があります。CTGを見てください」",en:"\"Room 602 — placenta previa with bleeding. Please check the CTG.\""},
  chart:[ci("🛏","602号室","Room 602"),ci("👩","36歳・経産婦・妊娠34週","36 y/o, second birth, 34 weeks"),ci("🩸","出血 150ml・腹痛なし","Bleeding 150 ml, no pain"),ci("📈","基線 145 bpm","Baseline 145 bpm"),ci("〰","細変動 あり（正常）","Variability present (normal)"),ci("✅","一過性徐脈なし","No decelerations")],
@@ -600,7 +621,7 @@ S0.cases.push(
   en:"Room 627, a 29-year-old woman, 2 hours after delivery. Bleeding is 150 ml and decreasing, and the uterus is firm and contracted. BP is 118 over 72, pulse 80, stable. It is not urgent, so please examine her on morning rounds."}}
 );
 SCENES[1].cases.push(
-{k:"norm",base:140,ans:1,lead:null,alert:{ja:"🌙 午前3時・当直医は仮眠中・CTGは正常",en:"🌙 3 a.m. · on-call doctor asleep · CTG is normal"},
+{k:"norm",base:140,ci:"irr",ans:1,lead:null,alert:{ja:"🌙 午前3時・当直医は仮眠中・CTGは正常",en:"🌙 3 a.m. · on-call doctor asleep · CTG is normal"},
  why:{ja:"基線140、細変動あり、一過性徐脈なしで正常（レベル1）です。夜間に急いで呼ぶ必要はありません。",en:"Baseline 140, variability present and no decelerations: normal (Level 1). There is no need to wake the doctor urgently."},
  line:{ja:"「628号室、念のためCTGを見てほしいです」",en:"\"Room 628 — I'd like you to look at the CTG, just in case.\""},
  chart:[ci("🛏","628号室","Room 628"),ci("👩","26歳・初産婦・妊娠38週","26 y/o, first birth, 38 weeks"),ci("📈","基線 140 bpm","Baseline 140 bpm"),ci("〰","細変動 あり（正常）","Variability present (normal)"),ci("✅","一過性徐脈なし","No decelerations"),ci("🫄","陣痛はまだ不規則","Contractions still irregular")],
@@ -619,7 +640,7 @@ SCENES[1].cases.push(
  ok:{ja:"「すぐ行く。児頭の挙上はそのまま続けて。グレードAで手術室・麻酔科・新生児科に連絡を」",en:"\"On my way. Keep holding the head up. Call a Grade A cesarean: alert the OR, anesthesia and the neonatal team.\""},
  good:{ja:"622号室、29歳の経産婦、妊娠38週です。破水直後に臍帯脱出があり、心拍が60台まで低下する遷延一過性徐脈が続いています。基線140、細変動は減少しています。レベル5と判断します。膝胸位にして用手で児頭を挙上しています。至急来てください、グレードA帝王切開をお願いします。",
   en:"Room 622, a 29-year-old woman at 38 weeks. Cord prolapse right after her waters broke, and a prolonged deceleration to the 60s continues. Baseline is 140 bpm and variability is reduced. I assess Level 5. She is in knee-chest position and I am lifting the head by hand. Please come immediately, we need a Grade A cesarean."}},
-{k:"prol",base:150,ans:5,alert:{ja:"🚨 帝王切開後の試験分娩中・子宮破裂の疑い・グレードA",en:"🚨 Trial of labor after cesarean · suspected uterine rupture · Grade A"},
+{k:"prol",base:150,ci:0,ans:5,alert:{ja:"🚨 帝王切開後の試験分娩中・子宮破裂の疑い・グレードA",en:"🚨 Trial of labor after cesarean · suspected uterine rupture · Grade A"},
  why:{ja:"帝王切開後の試験分娩中に突然の激痛と心拍低下があり、子宮破裂を疑う高度異常（レベル5）です。グレードA帝王切開が必要です。",en:"Sudden severe pain and a falling heart rate during a trial of labor after cesarean suggest uterine rupture: severely abnormal (Level 5). A Grade A cesarean is needed."},
  line:{ja:"「626号室、突然の激痛のあと、心拍が70台に落ちて戻りません」",en:"\"Room 626 — after sudden severe pain, the heart rate fell to the 70s and isn't recovering.\""},
  chart:[ci("🛏","626号室","Room 626"),ci("👩","34歳・経産婦・妊娠39週（前回帝王切開）","34 y/o, second birth, 39 weeks (previous cesarean)"),ci("⚡","突然の激痛・陣痛が止まった","Sudden severe pain; contractions stopped"),ci("📈","基線 150 bpm","Baseline 150 bpm"),ci("〰","細変動 減少","Variability reduced"),ci("⬇","70台まで低下・3分以上持続","Dropped to the 70s, over 3 min"),ci("🩸","出血あり・血圧 92/54・脈拍 122","Bleeding; BP 92/54, pulse 122")],
@@ -818,25 +839,38 @@ const RAM={ja:"えーと、あの、昨日からずっと見ている方なん�
 /* night cases: did the caller say it is not urgent / can wait until morning? (judgment, not politeness) */
 const NIGHT_RX=/緊急ではな|急ぎではな|急ぎません|朝の回診|朝まで待|朝で(?:大丈夫|よい|いい|構)|not urgent|isn'?t urgent|can wait|until (?:the )?morning|morning rounds/i;
 
-function ctgSvg(k,base,low){
-  let f="",tc="";const C=k==="sin"?[]:[50,130,210,290],by=10+(180-base)*1.143,A={late:1.1,var:4,early:3,prol:4,tachy:1,sin:0,lmild:4,norm:4,brady:3.5,tachyM:3,varS:1.2}[k];
-  for(let x=0;x<=320;x+=3){
-    let y=by+Math.sin(x*1.9)*A+Math.sin(x*.7)*A/2;
-    if(k==="sin")y+=11*Math.sin(x/4.6);
-    C.forEach(c=>{let d;
-      if(k==="late"||k==="lmild"){d=x-c-14;y+=(k==="late"?34:16)*Math.exp(-d*d/160)}
-      else if(k==="var"||k==="varS"){d=x-c-8-(c%3)*3;y+=120*Math.exp(-d*d/160)}
-      else if(k==="early"){d=x-c;y+=16*Math.exp(-d*d/300)}});
-    if(k==="prol"){const d=x-200;y+=(base-(low||74))*1.143*Math.min(1,1.5*Math.exp(-d*d/3000))}
-    y=Math.min(y,145);
-    let v=140;C.forEach(c=>{const d=x-c;v-=26*Math.exp(-d*d/320)});
-    f+=(x?"L":"M")+x+","+y.toFixed(1);tc+=(x?"L":"M")+x+","+v.toFixed(1);
+/* CTG trace. Scale follows the usual paper: FHR 60–200 bpm on top, toco below, 12 minutes across.
+   k = trace shape, base = baseline bpm, low = nadir of a prolonged deceleration,
+   ci = minutes between contractions (default 3; 0 = none; "irr" = irregular). */
+function ctgSvg(k,base,low,ci){
+  const S=.67,Y=b=>6+(200-b)*S,M=320/12,
+   K={late:[1,"late",30],lmild:[3.5,"late",12],lateT:[3.5,"late",26],absent:[0,"late",20],var:[3.5,"var"],varS:[1,"var"],marked:[7,"varm"],
+      early:[2.6,"early",14],prol:[1,"prol"],tachy:[.9],tachyM:[2.6],sin:[0],norm:[3.5],brady:[3]}[k]||[3.5],
+   a=K[0],d=K[1],dep=K[2];
+  let C=[],f="",tc="",g="",lb="";
+  if(k!=="sin"&&ci!==0){if(ci==="irr")C=[40,105,200,255];else for(let c=50;c<320;c+=(ci||3)*M)C.push(c)}
+  for(let x=0;x<=320;x+=1.5){
+    let b=base+Math.sin(x*1.9)*a+Math.sin(x*.7)*a/2;
+    if(k==="marked")b+=Math.sin(x*1.1)*a*.6;
+    if(k==="sin")b+=8*Math.sin(x/1.8);
+    C.forEach(c=>{let t;
+      if(d==="late"){t=x-c-14;b-=dep*Math.exp(-t*t/160)}
+      else if(d==="var"){t=x-c-8;b-=(base-63)*Math.exp(-t*t/90)}
+      else if(d==="varm"){t=x-c-8;b-=45*Math.exp(-t*t/40)}
+      else if(d==="early"){t=x-c;b-=dep*Math.exp(-t*t/300)}});
+    if(d==="prol"){const t=x-200;b-=(base-(low||74))*Math.min(1,1.5*Math.exp(-t*t/3000))}
+    b=Math.max(56,Math.min(204,b));
+    let v=144;C.forEach(c=>{const t=x-c;v-=26*Math.exp(-t*t/320)});
+    f+=(x?"L":"M")+x+","+Y(b).toFixed(1);tc+=(x?"L":"M")+x+","+v.toFixed(1);
   }
-  return '<rect x="0" y="33" width="320" height="57" fill="#d9f2e4" opacity=".6"/>'
-   +'<g stroke="#f5cdd5" stroke-width="1"><path d="M0 10H320M0 33H320M0 56H320M0 90H320M0 100H320M0 145H320"/></g>'
-   +'<g fill="#7a5a60" font-size="8"><text x="2" y="19">180</text><text x="2" y="31">160</text><text x="2" y="88">110</text><text x="2" y="110">toco</text></g>'
-   +'<path d="'+f+'" fill="none" stroke="#c9485b" stroke-width="2"/>'
-   +'<path d="'+tc+'" fill="none" stroke="#7a5a60" stroke-width="1.6"/>';
+  for(let b=60;b<=200;b+=20){g+="M0 "+Y(b).toFixed(1)+"H320";if(b%40===20)lb+='<text x="2" y="'+(Y(b)-1.5).toFixed(1)+'">'+b+'</text>'}
+  const min=typeof lang!=="undefined"&&lang==="ja"?"1分":"1 min";
+  return '<rect x="0" y="'+Y(160).toFixed(1)+'" width="320" height="'+(50*S).toFixed(1)+'" fill="#d9f2e4" opacity=".6"/>'
+   +'<path d="'+g+'M0 146H320" stroke="#f5cdd5" stroke-width="1" fill="none"/>'
+   +'<g fill="#7a5a60" font-size="7">'+lb+'<text x="2" y="112">toco</text><text x="'+(290+M/2).toFixed(1)+'" y="109" text-anchor="middle">'+min+'</text></g>'
+   +'<path d="M290 112h'+M.toFixed(1)+'" stroke="#7a5a60" stroke-width="1.5"/>'
+   +'<path d="'+f+'" fill="none" stroke="#c9485b" stroke-width="1.6"/>'
+   +'<path d="'+tc+'" fill="none" stroke="#7a5a60" stroke-width="1.4"/>';
 }
 
 /* ---------- state & helpers ---------- */
@@ -930,7 +964,7 @@ function renderPractice(){
 }
 function renderCtg(){
   const box=$("#ctgBox");box.hidden=!sc.levels;if(!sc.levels)return;
-  const sv=$("#ctgSvg");sv.innerHTML=ctgSvg(cur.k,cur.base,cur.low);sv.setAttribute("aria-label",t("ctgAria"));
+  const sv=$("#ctgSvg");sv.innerHTML=ctgSvg(cur.k,cur.base,cur.low,cur.ci);sv.setAttribute("aria-label",t("ctgAria"));
   const lb=$("#lvBtns");lb.innerHTML="";
   sc.levels.forEach((o,i)=>{const b=document.createElement("button");b.className="lvb"+(pick===i+1?" sel":"");b.dataset.demo="ctg-level-"+(i+1);b.textContent=L(o);b.onclick=()=>{pick=i+1;renderPractice()};lb.appendChild(b)});
   const m=$("#lvMsg");if(!pick){m.hidden=true;return}
